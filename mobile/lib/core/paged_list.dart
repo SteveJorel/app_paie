@@ -11,14 +11,16 @@ class PagedResult {
   bool get hasMore => currentPage < lastPage;
 
   /// Lit la réponse d'un paginateur Laravel : { data: [...], current_page: 1, last_page: 3, ... }
-  factory PagedResult.fromJson(dynamic json) {
+    factory PagedResult.fromJson(dynamic json) {
     final map = json is Map ? json : const {};
     final data = map['data'] is List ? map['data'] as List : <dynamic>[];
+    // Les ressources paginées de Laravel rangent la pagination dans "meta".
+    final meta = map['meta'] is Map ? map['meta'] as Map : map;
 
     return PagedResult(
       items: data.map((e) => Map<String, dynamic>.from(e as Map)).toList(),
-      currentPage: (map['current_page'] as num?)?.toInt() ?? 1,
-      lastPage: (map['last_page'] as num?)?.toInt() ?? 1,
+      currentPage: (meta['current_page'] as num?)?.toInt() ?? 1,
+      lastPage: (meta['last_page'] as num?)?.toInt() ?? 1,
     );
   }
 }

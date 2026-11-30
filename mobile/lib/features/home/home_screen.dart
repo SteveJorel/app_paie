@@ -5,7 +5,7 @@ import '../suppliers/suppliers_screen.dart';
 import '../supplier_portal/supplier_home_screen.dart';
 import '../support/help_screen.dart';
 import '../transactions/transactions_screen.dart';
-
+import '../notifications/notification_bell.dart';
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
 
@@ -24,6 +24,7 @@ class HomeScreen extends StatelessWidget {
       appBar: AppBar(
         title: const Text('App Paie'),
         actions: [
+          if (!isStaff) const NotificationBell(),
           IconButton(
             icon: const Icon(Icons.logout),
             tooltip: 'Se déconnecter',
