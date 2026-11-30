@@ -3,6 +3,8 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+
 
 class NotificationLog extends Model
 {
@@ -17,10 +19,17 @@ class NotificationLog extends Model
         'status',
     ];
 
+        public function payment(): BelongsTo
+    {
+        return $this->belongsTo(Payment::class);
+    }
+
     protected function casts(): array
     {
         return [
             'payload' => 'array',
+            'read_at' => 'datetime',
         ];
     }
+
 }

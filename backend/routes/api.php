@@ -17,6 +17,7 @@ use App\Http\Controllers\Api\V1\TransactionController;
 use App\Http\Controllers\Api\V1\WebhookController;
 use App\Http\Controllers\Api\V1\SupplierPortalController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Api\V1\NotificationController;
 
 Route::prefix('v1')->group(function () {
     Route::get('/health', function () {
@@ -78,6 +79,9 @@ Route::prefix('v1')->group(function () {
         Route::get('/transactions', [TransactionController::class, 'index']);
         Route::get('/transactions/{payment}', [TransactionController::class, 'show']);
         Route::get('/transactions/{payment}/receipt', [TransactionController::class, 'receipt']);
+        Route::get('/notifications', [NotificationController::class, 'index']);
+        Route::post('/notifications/read-all', [NotificationController::class, 'readAll']);
+        Route::post('/notifications/{notification}/read', [NotificationController::class, 'markRead']);
         Route::get('/receipts/{receipt}/download', [TransactionController::class, 'download']);
     });
 
