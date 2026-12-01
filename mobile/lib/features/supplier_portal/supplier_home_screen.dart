@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../auth/auth_state.dart';
+import '../notifications/notification_bell.dart';
 import '../support/help_screen.dart';
 import 'supplier_profile_view.dart';
 import 'supplier_settlements_view.dart';
@@ -17,6 +18,7 @@ class SupplierHomeScreen extends StatelessWidget {
         appBar: AppBar(
           title: const Text('Espace fournisseur'),
           actions: [
+            const NotificationBell(),
             IconButton(
               icon: const Icon(Icons.help_outline),
               tooltip: 'Aide',

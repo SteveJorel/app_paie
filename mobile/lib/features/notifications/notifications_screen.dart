@@ -22,6 +22,8 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
     if (type == 'payment.refunded' || type.startsWith('refund.')) return (Icons.undo, Colors.blueGrey);
     if (type == 'payment.disputed' || type.startsWith('dispute.')) return (Icons.gavel, Colors.orange);
     if (type == 'payment.requires_action') return (Icons.touch_app, Colors.orange);
+    if (type == 'payment.created') return (Icons.hourglass_top, Colors.blueGrey);
+    if (type == 'settlement.confirmed') return (Icons.account_balance_wallet, Colors.green);
     return (Icons.notifications, Colors.blueGrey);
   }
 
