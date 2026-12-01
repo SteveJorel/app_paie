@@ -107,11 +107,26 @@ class NotificationApiTest extends TestCase
             ->assertJsonPath('data.marked', 2);
     }
 
-    public function test_un_fournisseur_n_a_pas_acces_aux_notifications_client(): void
+    // Les fournisseurs ont accès à leurs propres notifications, jamais à celles des clients.
+    public function test_un_fournisseur_ne_voit_pas_les_notifications_des_clients(): void
     {
+        $client = $this->makeUser('client', 'notif.g@example.com');
         $fournisseur = $this->makeUser('supplier', 'notif.f@example.com');
+        $this->notify($client, 'payment.paid');
+        $this->notify($fournisseur, 'settlement.confirmed');
 
         $this->withToken($this->login($fournisseur))
+            ->getJson('/api/v1/me/notifications')
+            ->assertOk()
+            ->assertJsonCount(1, 'data')
+            ->assertJsonPath('data.0.type', 'settlement.confirmed');
+    }
+
+    public function test_un_responsable_financier_n_a_pas_acces_aux_notifications(): void
+    {
+        $finance = $this->makeUser('finance', 'notif.fin@example.com');
+
+        $this->withToken($this->login($finance))
             ->getJson('/api/v1/me/notifications')
             ->assertForbidden();
     }

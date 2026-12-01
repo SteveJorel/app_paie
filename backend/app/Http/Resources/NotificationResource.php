@@ -20,6 +20,7 @@ class NotificationResource extends JsonResource
         'dispute.rejected' => ['Contestation rejetée', 'La contestation a été rejetée ; le paiement reste valide.'],
         'dispute.upheld' => ['Contestation acceptée', 'La contestation a été acceptée.'],
         'refund.completed' => ['Remboursement confirmé', 'Votre remboursement a été confirmé.'],
+        'settlement.confirmed' => ['Reversement confirmé', 'Un reversement a été effectué sur votre compte.'],
     ];
 
     public function toArray(Request $request): array

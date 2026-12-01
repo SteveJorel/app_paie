@@ -14,6 +14,7 @@ use App\Models\Supplier;
 use App\Models\TransactionHistory;
 use App\Services\Commission\CommissionCalculator;
 use App\Services\Commission\NoCommissionRuleException;
+use App\Services\Notifications\NotificationDispatcher;
 use App\Services\Payments\PaymentGateway;
 use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Http\JsonResponse;
@@ -163,6 +164,9 @@ class PaymentController extends Controller
                 'Le prestataire de paiement est indisponible. Réessayez avec une nouvelle clé.'
             );
         }
+
+        // Hors du try : un échec d'enregistrement de la notification ne doit jamais faire échouer un paiement déjà initié.
+        NotificationDispatcher::dispatch($user->id, $payment->id, 'payment.created');
 
         return $this->respond($payment, 201);
     }

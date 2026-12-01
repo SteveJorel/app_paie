@@ -6,6 +6,7 @@ use App\Http\Controllers\Api\V1\Admin\DisputeController;
 use App\Http\Controllers\Api\V1\Admin\PaymentMethodAvailabilityController;
 use App\Http\Controllers\Api\V1\Admin\ReportController;
 use App\Http\Controllers\Api\V1\Admin\RefundController;
+use App\Http\Controllers\Api\V1\Admin\SettlementController;
 use App\Http\Controllers\Api\V1\Admin\SupplierController as AdminSupplierController;
 use App\Http\Controllers\Api\V1\Admin\TransactionController as AdminTransactionController;
 use App\Http\Controllers\Api\V1\AuthController;
@@ -79,17 +80,24 @@ Route::prefix('v1')->group(function () {
         Route::get('/transactions', [TransactionController::class, 'index']);
         Route::get('/transactions/{payment}', [TransactionController::class, 'show']);
         Route::get('/transactions/{payment}/receipt', [TransactionController::class, 'receipt']);
-        Route::get('/notifications', [NotificationController::class, 'index']);
-        Route::post('/notifications/read-all', [NotificationController::class, 'readAll']);
-        Route::post('/notifications/{notification}/read', [NotificationController::class, 'markRead']);
         Route::get('/receipts/{receipt}/download', [TransactionController::class, 'download']);
     });
 
-    // Consultation des règles de commission, rapport de rapprochement et historique centralisé : administrateur et responsable financier.
+    // Notifications in-app : clients et fournisseurs, chacun ne voit que les siennes.
+    Route::middleware(['auth:sanctum', 'role:client,supplier'])->prefix('me')->group(function () {
+        Route::get('/notifications', [NotificationController::class, 'index']);
+        Route::post('/notifications/read-all', [NotificationController::class, 'readAll']);
+        Route::post('/notifications/{notification}/read', [NotificationController::class, 'markRead']);
+    });
+
+    // Consultation des règles de commission, rapport de rapprochement, historique centralisé
+    // et reversements : administrateur et responsable financier.
     Route::middleware(['auth:sanctum', 'role:admin,finance'])->prefix('admin')->group(function () {
         Route::get('/commission-rules', [CommissionRuleController::class, 'index']);
         Route::get('/reports/settlements', [ReportController::class, 'settlements']);
         Route::get('/transactions', [AdminTransactionController::class, 'index']);
+        Route::get('/settlements', [SettlementController::class, 'index']);
+        Route::post('/settlements/{settlement}/confirm', [SettlementController::class, 'confirm']);
     });
 
     Route::middleware(['auth:sanctum', 'role:admin'])->prefix('admin')->group(function () {
