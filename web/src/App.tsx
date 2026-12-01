@@ -7,6 +7,7 @@ import AdminSuppliersPage from './features/admin-suppliers/AdminSuppliersPage';
 import AdminCommissionRulesPage from './features/admin-commission-rules/AdminCommissionRulesPage';
 import AdminReportsPage from './features/admin-reports/AdminReportsPage';
 import AdminTransactionsPage from './features/admin-transactions/AdminTransactionsPage';
+import AdminSettlementsPage from './features/admin-settlements/AdminSettlementsPage';
 import AdminPaymentMethodsPage from './features/admin-payment-methods/AdminPaymentMethodsPage';
 import AdminAuditLogsPage from './features/admin-audit-logs/AdminAuditLogsPage';
 import SupplierProfilePage from './features/supplier-portal/SupplierProfilePage';
@@ -93,6 +94,16 @@ export default function App() {
           <ProtectedRoute allowedRoles={['admin', 'finance']}>
             <Layout>
               <AdminTransactionsPage />
+            </Layout>
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/admin/settlements"
+        element={
+          <ProtectedRoute allowedRoles={['admin', 'finance']}>
+            <Layout>
+              <AdminSettlementsPage />
             </Layout>
           </ProtectedRoute>
         }

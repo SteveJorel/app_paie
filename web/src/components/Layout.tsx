@@ -21,6 +21,7 @@ export default function Layout({ children }: { children: ReactNode }) {
     navItems.push({ to: '/admin/commission-rules', label: 'Commissions' });
     navItems.push({ to: '/admin/reports', label: 'Rapprochement' });
     navItems.push({ to: '/admin/transactions', label: 'Transactions' });
+    navItems.push({ to: '/admin/settlements', label: 'Reversements' });
   }
   if (role === 'admin') {
     navItems.push({ to: '/admin/payment-methods', label: 'Moyens de paiement' });
